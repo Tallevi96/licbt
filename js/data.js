@@ -68,20 +68,13 @@ LICBT.WEEKDAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמיש�
   };
 
   /* אריחים בדף הראשי */
-  LICBT.TILE_ICONS = {
-    mood1: icon('<path d="M18 12h26a4 4 0 0 1 4 4v34a4 4 0 0 1-4 4H18z"/><path d="M18 12v42M14 20h6M14 30h6M14 40h6"/><path d="M27 31c0-4 5-5 6-1 1-4 6-3 6 1 0 4-6 8-6 8s-6-4-6-8z"/>'),
-    mood2: icon('<path d="M18 12h26a4 4 0 0 1 4 4v34a4 4 0 0 1-4 4H18z"/><path d="M18 12v42"/><path d="M26 22c0-4 4-6 8-5 3-3 9-1 9 3 3 1 3 6-1 7H28c-3 0-4-3-2-5z"/><path d="M27 38h14M27 45h10"/>'),
-    mood3: icon('<circle cx="22" cy="40" r="9"/><circle cx="42" cy="24" r="9"/><path d="M28 33l8-3M33 27l3 3-4 2"/><path d="M19 41c1 1 5 1 6 0M39 23c1 2 5 2 6 0"/>'),
-    anger1: icon('<path d="M32 10c2 9 14 14 14 28a14 14 0 0 1-28 0c0-7 4-11 6-15 1 5 3 7 6 8-1-8 0-15 2-21z"/><path d="M32 52a6 6 0 0 1-6-6c0-4 3-6 5-9 2 3 7 5 7 9a6 6 0 0 1-6 6z"/>'),
-    anger2: icon('<path d="M28 38V16a4 4 0 0 1 8 0v22a9 9 0 1 1-8 0z"/><path d="M32 30v12"/><circle cx="32" cy="45" r="3"/><path d="M42 18h6M42 26h6M42 34h6"/>'),
-    phq9: icon('<path d="M18 34c-5 0-7-7-2-10 0-7 9-10 14-5 4-5 14-3 14 4 6 0 7 9 1 11z"/><path d="M22 42l-2 6M32 42l-2 6M42 42l-2 6"/>'),
-    gad7: icon('<path d="M10 26c5-6 9-6 13 0s9 6 13 0 9-6 13 0 7 4 7 4"/><path d="M10 38c5-6 9-6 13 0s9 6 13 0 9-6 13 0 7 4 7 4"/>')
-  };
 
-  /* לוגו: קובץ הלוגו הסופי כפי שהוא (images/logo.svg), בלי ציור מחדש */
+
+  /* לוגו: קבצי הלוגו הסופיים כפי שהם (images/brand/), בלי ציור מחדש */
   LICBT.logoSVG = function (opts) {
     opts = opts || {};
-    var cls = opts.small ? 'logo logo--small' : 'logo';
-    return '<img class="' + cls + '" src="images/logo.svg" width="600" height="430" alt="טל לוי · LICBT">';
+    return opts.small
+      ? '<img class="logo logo--header" src="images/brand/tal-levi-logo-horizontal-color.svg" width="609" height="240" alt="טל לוי, LI CBT">'
+      : '<img class="logo logo-big" src="images/brand/tal-levi-logo-stacked-color.svg" width="600" height="430" alt="טל לוי, LI CBT">';
   };
 })();

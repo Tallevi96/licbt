@@ -765,7 +765,9 @@
         el('span', { class: 'logo-wrap', html: L.logoSVG({ small: true }) }),
         fromMenu ? el('a', { class: 'btn btn-soft btn-sm back-menu', href: 'index.html', text: '→ חזרה לתפריט', onclick: confirmLeave }) : null
       ]),
-      el('h1', { class: 'form-title', text: form.title })
+      /* כותרת גרפית (שם הטופס כקווים) במקום כותרת הטקסט; ה-h1 נשאר לקוראי מסך */
+      el('img', { class: 'form-art', src: 'images/forms/' + form.art + '.svg', width: '900', height: '190', alt: form.artAlt || form.title }),
+      el('h1', { class: 'form-title visually-hidden', text: form.title })
     ]);
     return top;
   }
@@ -997,9 +999,9 @@
   function renderMenu() {
     var app = $('#app');
     app.innerHTML = '';
-    /* הלוגו כולל את השם ואת LICBT, ולכן אין כותרת טקסט נפרדת */
+    /* הלוגו כולל את השם ואת LI CBT, ולכן אין כותרת טקסט נפרדת */
     app.appendChild(el('header', { class: 'menu-header' }, [
-      el('h1', { class: 'logo-wrap logo-big', html: L.logoSVG() })
+      el('h1', { class: 'menu-logo', html: L.logoSVG() })
     ]));
     var diaries = el('nav', { class: 'tiles tiles-diaries', 'aria-label': 'יומנים' });
     var quests = el('nav', { class: 'tiles tiles-quest', 'aria-label': 'שאלונים' });
@@ -1013,7 +1015,7 @@
         ? el('span', { class: 'tile-name' }, [m[1] + ' ', el('bdi', { class: 'nowrap', text: '(' + m[2] + ')' })])
         : el('span', { class: 'tile-name', text: name });
       grid.appendChild(el('a', { class: 'tile', href: href }, [
-        el('span', { class: 'tile-art', html: L.TILE_ICONS[id] }),
+        el('img', { class: 'tile-art', src: 'images/forms/' + f.art + '-icon.svg', width: '120', height: '100', alt: '', 'aria-hidden': 'true' }),
         nameEl
       ]));
     });

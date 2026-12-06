@@ -10,6 +10,7 @@ window.LICBT = window.LICBT || {};
     mood1: {
       id: 'mood1',
       file: 'mood1.html',
+      art: 'mood-diary-1',
       title: 'יומן מצב רוח 1',
       items: [
         { key: 'event', type: 'text', label: 'אירוע', prompt: 'מה קרה? עם מי? במה הבחנתי? למה הגבתי?' },
@@ -24,6 +25,7 @@ window.LICBT = window.LICBT || {};
     mood2: {
       id: 'mood2',
       file: 'mood2.html',
+      art: 'mood-diary-2',
       title: 'יומן מצב רוח 2',
       items: [
         { key: 'event', type: 'text', label: 'אירוע', prompt: 'מה קרה? עם מי? איפה ומתי?' },
@@ -39,6 +41,7 @@ window.LICBT = window.LICBT || {};
     mood3: {
       id: 'mood3',
       file: 'mood3.html',
+      art: 'mood-diary-3',
       title: 'יומן מצב רוח 3',
       items: [
         { key: 'event', type: 'text', label: 'אירוע / מצב', prompt: 'מה קרה? באיזה מצב הייתי?' },
@@ -56,6 +59,7 @@ window.LICBT = window.LICBT || {};
     anger1: {
       id: 'anger1',
       file: 'anger1.html',
+      art: 'anger-diary-1',
       title: 'יומן כעס 1',
       items: [
         { key: 'when', type: 'datetime', label: 'תאריך ושעה', prompt: 'מתי זה קרה?' },
@@ -71,6 +75,7 @@ window.LICBT = window.LICBT || {};
     anger2: {
       id: 'anger2',
       file: 'anger2.html',
+      art: 'anger-diary-2',
       title: 'יומן כעס 2',
       footer: 'center',
       items: [
@@ -89,6 +94,8 @@ window.LICBT = window.LICBT || {};
     phq9: {
       id: 'phq9',
       file: 'questionnaires.html#phq9',
+      art: 'depression-questionnaire',
+      artAlt: 'שאלון דיכאון',
       group: 'questionnaires',
       other: 'gad7',
       shortName: 'PHQ-9',
@@ -124,6 +131,8 @@ window.LICBT = window.LICBT || {};
     gad7: {
       id: 'gad7',
       file: 'questionnaires.html#gad7',
+      art: 'anxiety-questionnaire',
+      artAlt: 'שאלון חרדה',
       group: 'questionnaires',
       other: 'phq9',
       shortName: 'GAD-7',
