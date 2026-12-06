@@ -1,4 +1,12 @@
 /* LI CBT – עיצוב רך בגוונים נודיים. מותאם קודם כול לנייד. פונטים של המערכת בלבד (אין טעינה מהרשת). */
+/* Bellefair – הגופן של הלוגו. שמור בתוך האתר (fonts/), בלי טעינה מהרשת. רישיון: fonts/Bellefair-OFL.txt */
+@font-face {
+  font-family: "Bellefair";
+  src: url("../fonts/Bellefair-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
   /* פלטת הלוגו – המקום היחיד שבו מוגדרים צבעים */
   /* רקעים */
@@ -41,6 +49,7 @@
 
   --radius: 22px;
   --radius-sm: 14px;
+  --font-brand: "Bellefair", "Frank Ruehl CLM", David, Georgia, serif;
   --font: system-ui, -apple-system, "Segoe UI", "Arial Hebrew", "Noto Sans Hebrew", Arial, sans-serif;
 }
 
@@ -152,7 +161,7 @@ a:hover { color: var(--color-btn-bg-hover); }
 .tile:hover { background: var(--color-accent-soft); color: var(--color-text); transform: translateY(-2px); }
 .tile:active { transform: scale(.98); }
 .tile-art { flex: none; height: 48px; width: auto; display: block; }
-.tile-name { font-size: .98rem; font-weight: 600; line-height: 1.3; }
+.tile-name { font-family: var(--font-brand); font-size: 1.22rem; font-weight: 400; line-height: 1.25; color: var(--color-heading); }
 .nowrap { white-space: nowrap; }
 svg .blob { fill: var(--color-surface-alt); stroke: none; }
 
