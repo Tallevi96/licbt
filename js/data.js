@@ -78,23 +78,10 @@ LICBT.WEEKDAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמיש�
     gad7: icon('<path d="M10 26c5-6 9-6 13 0s9 6 13 0 9-6 13 0 7 4 7 4"/><path d="M10 38c5-6 9-6 13 0s9 6 13 0 9-6 13 0 7 4 7 4"/>')
   };
 
-  /* לוגו: ראש בפרופיל עם קשקוש מחשבות, "LI CBT" בסריף מרווח, קו דק עם נקודה */
+  /* לוגו: קובץ הלוגו הסופי כפי שהוא (images/logo.svg), בלי ציור מחדש */
   LICBT.logoSVG = function (opts) {
     opts = opts || {};
     var cls = opts.small ? 'logo logo--small' : 'logo';
-    return '' +
-      '<svg class="' + cls + '" viewBox="0 0 240 190" role="img" aria-label="LI CBT">' +
-      '<g fill="none" stroke-linecap="round" stroke-linejoin="round">' +
-      // ראש בפרופיל
-      '<path stroke="var(--rose-line)" stroke-width="1.6" d="M134 112c0-9 2-15 7-21 13-15 15-39 4-55-10-15-33-21-49-11-12 8-15 21-13 30l-8 11c-1 2 1 3 5 4l-1 4 3 3-2 3c0 5 3 9 10 9h5c2 4 2 16 2 23"/>' +
-      // קשקוש מחשבות
-      '<path stroke="var(--taupe)" stroke-width="1.1" opacity=".85" d="M100 48c5-11 21-12 24-2 3 9-13 14-15 6-2-9 15-15 23-6 7 8-3 19-12 15-8-3-2-17 9-16 9 1 9 14 2 17-8 3-17-3-18-9-1-7 6-10 10-8"/>' +
-      '<circle cx="137" cy="40" r="2" fill="var(--rose-line)" stroke="none"/>' +
-      '</g>' +
-      '<text x="120" y="150" text-anchor="middle" font-family="Didot, \'Bodoni MT\', \'Playfair Display\', Georgia, \'Times New Roman\', serif" font-size="30" letter-spacing="9" fill="var(--text)">LI CBT</text>' +
-      '<line x1="62" y1="168" x2="111" y2="168" stroke="var(--rose-line)" stroke-width="1"/>' +
-      '<circle cx="120" cy="168" r="2.6" fill="var(--rose-line)"/>' +
-      '<line x1="129" y1="168" x2="178" y2="168" stroke="var(--rose-line)" stroke-width="1"/>' +
-      '</svg>';
+    return '<img class="' + cls + '" src="images/logo.svg" width="600" height="430" alt="טל לוי · LICBT">';
   };
 })();

@@ -997,13 +997,15 @@
   function renderMenu() {
     var app = $('#app');
     app.innerHTML = '';
+    /* הלוגו כולל את השם ואת LICBT, ולכן אין כותרת טקסט נפרדת */
     app.appendChild(el('header', { class: 'menu-header' }, [
-      el('div', { class: 'logo-wrap logo-big', html: L.logoSVG() }),
-      el('p', { class: 'brand', text: 'טל לוי - טיפול LI CBT' })
+      el('h1', { class: 'logo-wrap logo-big', html: L.logoSVG() })
     ]));
-    var grid = el('nav', { class: 'tiles', 'aria-label': 'טפסים' });
+    var diaries = el('nav', { class: 'tiles tiles-diaries', 'aria-label': 'יומנים' });
+    var quests = el('nav', { class: 'tiles tiles-quest', 'aria-label': 'שאלונים' });
     L.MENU.forEach(function (id) {
       var f = L.FORMS[id];
+      var grid = f.group ? quests : diaries;
       var href = f.group ? 'questionnaires.html?from=menu#' + id : f.file + '?from=menu';
       var name = f.menuTitle || f.title;
       var m = name.match(/^(.*) \((.*)\)$/);
@@ -1015,7 +1017,9 @@
         nameEl
       ]));
     });
-    app.appendChild(grid);
+    app.appendChild(diaries);
+    app.appendChild(el('h2', { class: 'menu-divider' }, [el('span', { text: 'שאלונים' })]));
+    app.appendChild(quests);
   }
 
   /* ---------- אתחול ---------- */
