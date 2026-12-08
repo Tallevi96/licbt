@@ -613,6 +613,42 @@
     return out.join('\n').replace(/\n+$/, '');
   }
 
+  /* רמת חומרה לפי ספי הניקוד המקובלים (Kroenke & Spitzer) */
+  function severity(form) {
+    var s = score(form);
+    if (form.id === 'phq9') return s <= 4 ? 'מינימלית' : s <= 9 ? 'קלה' : s <= 14 ? 'בינונית' : s <= 19 ? 'בינונית-חמורה' : 'חמורה';
+    return s <= 4 ? 'מינימלית' : s <= 9 ? 'קלה' : s <= 14 ? 'בינונית' : 'חמורה';
+  }
+  function todayText() {
+    var d = new Date();
+    return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear();
+  }
+  /* ייצוא מקוצר לשאלונים (למייל ולוואטסאפ): מספר פריט ותשובה בלבד, בלי נוסח השאלות.
+     הנוסח המלא נשאר בכפתור "העתק". */
+  function buildShortExport(form) {
+    var list = exportForms(form);
+    var sep = '──────────';
+    var out = [exportTitle(form), 'שם מלא: ' + fullName(), 'תאריך: ' + todayText()];
+    list.forEach(function (f) {
+      var d = fs(f.id).data;
+      out.push(sep);
+      out.push(f.shortName);
+      f.items.forEach(function (it) {
+        if (it.type === 'freq') out.push(it.num + '. ' + d[it.key]);
+        else out.push('קושי בתפקוד: ' + itemText(f, it));
+      });
+      out.push('סכום: ' + score(f) + ' מתוך ' + f.maxScore + ' · רמה: ' + severity(f));
+    });
+    return out.join('\n');
+  }
+  /* הטקסט שנשלח בקישור: מקוצר בשאלונים, מלא ביומנים */
+  function sendText(form) { return form.group ? buildShortExport(form) : buildExport(form); }
+  function mailUrl(form) {
+    var subject = exportTitle(form) + ' – ' + fullName();
+    return 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(sendText(form));
+  }
+  function waUrl(form) { return 'https://wa.me/?text=' + encodeURIComponent(sendText(form)); }
+
   /* ---------- העתקה / מייל / וואטסאפ ---------- */
   function copyText(text) {
     function fallback() {
@@ -641,8 +677,7 @@
     });
   }
   function doMail(form) {
-    var subject = exportTitle(form) + ' – ' + fullName();
-    var url = 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(buildExport(form));
+    var url = mailUrl(form);
     if (url.length > MAX_URL_LENGTH) {
       tooLong(form, 'המייל ארוך מדי כדי לפתוח אותו אוטומטית בתוכנת הדואר.');
       return;
@@ -665,7 +700,7 @@
   }
   function openWhatsApp(form) {
     /* הקישור נבנה רק עכשיו, אחרי לחיצה מפורשת על "המשך" */
-    var url = 'https://wa.me/?text=' + encodeURIComponent(buildExport(form));
+    var url = waUrl(form);
     if (url.length > MAX_URL_LENGTH) {
       tooLong(form, 'ההודעה ארוכה מדי לשליחה דרך קישור וואטסאפ (מעל ' + MAX_URL_LENGTH.toLocaleString('he-IL') + ' תווים בקישור המקודד).');
       return;
@@ -1038,7 +1073,15 @@
   }
 
   /* חשיפה לבדיקות בלבד (קריאה; אין שמירה) */
-  L._test = { STATE: STATE, buildExport: function (id) { return buildExport(L.FORMS[id]); }, score: function (id) { return score(L.FORMS[id]); }, MAX_URL_LENGTH: MAX_URL_LENGTH };
+  L._test = {
+    STATE: STATE,
+    buildExport: function (id) { return buildExport(L.FORMS[id]); },
+    buildShortExport: function (id) { return buildShortExport(L.FORMS[id]); },
+    mailUrl: function (id) { return mailUrl(L.FORMS[id]); },
+    waUrl: function (id) { return waUrl(L.FORMS[id]); },
+    score: function (id) { return score(L.FORMS[id]); },
+    MAX_URL_LENGTH: MAX_URL_LENGTH
+  };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
