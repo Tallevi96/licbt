@@ -136,9 +136,9 @@ a:hover { color: var(--color-btn-bg-hover); }
 @media (min-width: 720px) {
   #app { max-width: 820px; }
   .tiles { gap: 18px; }
-  .tiles-diaries { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .tiles-diaries { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .tiles-diaries > .tile:last-child:nth-child(odd) { grid-column: auto; width: auto; justify-self: stretch; }
-  .tiles-quest { max-width: calc(40% + 18px); margin: 0 auto; }
+  .tiles-quest { max-width: calc((100% - 36px) / 3 * 2 + 18px); margin: 0 auto; }
   .menu-page #app { max-width: 880px; }
 }
 .tile {

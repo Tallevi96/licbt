@@ -283,16 +283,17 @@
   };
 
   /* סליידר 0-100 שמתחיל "לא נבחר" */
-  function slider(label, value, onSet, compareText) {
+  function slider(label, value, onSet, compareText, range) {
+    var min = range ? range.min : 0, max = range ? range.max : 100, mid = Math.round((min + max) / 2);
     var id = 'sl' + newId();
     var out = el('output', { class: 'slider-val', for: id });
-    var inp = el('input', { type: 'range', min: 0, max: 100, step: 1, id: id, class: 'range' });
+    var inp = el('input', { type: 'range', min: min, max: max, step: 1, id: id, class: 'range' });
     function show(v) {
       if (isNum(v)) { out.textContent = String(v); inp.classList.remove('unset'); }
       else { out.textContent = '—'; inp.classList.add('unset'); }
-      inp.style.setProperty('--p', (isNum(v) ? v : 50) + '%');
+      inp.style.setProperty('--p', ((isNum(v) ? v : mid) - min) / (max - min) * 100 + '%');
     }
-    inp.value = isNum(value) ? value : 50;
+    inp.value = isNum(value) ? value : mid;
     show(value);
     function set() { var n = Number(inp.value); show(n); onSet(n); }
     inp.addEventListener('input', set);
@@ -306,7 +307,9 @@
       ]),
       compareText ? el('p', { class: 'compare', text: compareText }) : null,
       inp,
-      el('div', { class: 'slider-scale', 'aria-hidden': 'true' }, [el('span', { text: '0' }), el('span', { text: '50' }), el('span', { text: '100' })])
+      el('div', { class: 'slider-scale', 'aria-hidden': 'true' }, range
+        ? [el('span', { text: String(min) }), el('span', { text: String(max) })]
+        : [el('span', { text: '0' }), el('span', { text: '50' }), el('span', { text: '100' })])
     ]);
   }
 
@@ -364,6 +367,29 @@
     }
   };
 
+  /* כרטיס עיוות חשיבה (איור, כותרת, הסבר ותיבת סימון) – משותף לכל הטפסים */
+  function distCard(dd, id, sel, onChange) {
+    var cb = el('input', { type: 'checkbox', id: id, class: 'dist-check' });
+    cb.checked = sel.indexOf(dd.n) !== -1;
+    var card = el('label', { class: 'dist-card' + (cb.checked ? ' on' : ''), for: id }, [
+      el('span', { class: 'dist-icon', html: L.DISTORTION_ICONS[dd.n] }),
+      el('span', { class: 'dist-body' }, [
+        el('span', { class: 'dist-title', text: dd.n + '. ' + dd.title }),
+        el('span', { class: 'dist-text', text: dd.text })
+      ]),
+      cb
+    ]);
+    cb.addEventListener('change', function () {
+      var i = sel.indexOf(dd.n);
+      if (cb.checked && i === -1) sel.push(dd.n);
+      if (!cb.checked && i !== -1) sel.splice(i, 1);
+      sel.sort(function (a, b) { return a - b; });
+      card.classList.toggle('on', cb.checked);
+      onChange();
+    });
+    return card;
+  }
+
   /* עיוותי חשיבה לכל מחשבה */
   TYPES.distortions = {
     complete: function (it, d) {
@@ -402,26 +428,7 @@
         cards.innerHTML = '';
         var sel = v[current] = v[current] || [];
         L.DISTORTIONS.forEach(function (dd) {
-          var id = 'd' + dd.n + '-' + current;
-          var cb = el('input', { type: 'checkbox', id: id, class: 'dist-check' });
-          cb.checked = sel.indexOf(dd.n) !== -1;
-          var card = el('label', { class: 'dist-card' + (cb.checked ? ' on' : ''), for: id }, [
-            el('span', { class: 'dist-icon', html: L.DISTORTION_ICONS[dd.n] }),
-            el('span', { class: 'dist-body' }, [
-              el('span', { class: 'dist-title', text: dd.n + '. ' + dd.title }),
-              el('span', { class: 'dist-text', text: dd.text })
-            ]),
-            cb
-          ]);
-          cb.addEventListener('change', function () {
-            var i = sel.indexOf(dd.n);
-            if (cb.checked && i === -1) sel.push(dd.n);
-            if (!cb.checked && i !== -1) sel.splice(i, 1);
-            sel.sort(function (a, b) { return a - b; });
-            card.classList.toggle('on', cb.checked);
-            drawTabs(); ctx.update();
-          });
-          cards.appendChild(card);
+          cards.appendChild(distCard(dd, 'd' + dd.n + '-' + current, sel, function () { drawTabs(); ctx.update(); }));
         });
       }
       ctx.local.distThought = current;
@@ -438,6 +445,66 @@
         var names = (v[t.id] || []).map(function (n) { return L.DISTORTIONS[n - 1].title; });
         return (t.id === main ? '★ ' : '• ') + trim(t.text) + '\n   ← ' + (names.length ? names.join(', ') : 'לא נבחר עיוות');
       }).join('\n');
+    }
+  };
+
+  /* בחירה מרובה של עיוותי חשיבה (בלי שיוך למחשבה מסוימת) */
+  TYPES.distPick = {
+    complete: function (it, d) { return !!(d[it.key] && d[it.key].length); },
+    render: function (it, d, ctx) {
+      var sel = d[it.key] = d[it.key] || [];
+      var cards = el('div', { class: 'dist-cards' });
+      L.DISTORTIONS.forEach(function (dd) {
+        cards.appendChild(distCard(dd, 'dp' + dd.n, sel, function () { ctx.update(); }));
+      });
+      return el('div', { class: 'distortions' }, [cards]);
+    },
+    text: function (it, d) {
+      return (d[it.key] || []).map(function (n) { return L.DISTORTIONS[n - 1].title; }).join(', ');
+    }
+  };
+
+  /* דירוג בסליידר בטווח שמוגדר בפריט (למשל 1-10) */
+  TYPES.rating = {
+    complete: function (it, d) { return isNum(d[it.key]); },
+    render: function (it, d, ctx) {
+      return el('div', { class: 'sliders' }, [
+        slider(it.sliderLabel || it.label, d[it.key], function (v) { d[it.key] = v; ctx.update(); }, null, { min: it.min, max: it.max })
+      ]);
+    },
+    text: function (it, d) { return String(d[it.key]) + ' מתוך ' + it.max; }
+  };
+
+  /* מסך הסבר בלבד – אין מה למלא */
+  TYPES.info = {
+    complete: function () { return true; },
+    render: function () { return el('div'); },
+    text: function () { return ''; }
+  };
+
+  /* כמה שדות טקסט במסך אחד, כולם חובה */
+  TYPES.fields = {
+    complete: function (it, d) {
+      var v = d[it.key] || {};
+      return it.fields.every(function (f) { return !!trim(v[f.key]); });
+    },
+    render: function (it, d, ctx) {
+      var v = d[it.key] = d[it.key] || {};
+      var box = el('div', { class: 'stack' });
+      it.fields.forEach(function (f, i) {
+        var id = 'fld-' + it.key + '-' + f.key;
+        var ta = el('textarea', { class: 'field', rows: 4, id: id, placeholder: 'כתבו כאן…' });
+        ta.value = v[f.key] || '';
+        ta.addEventListener('input', function () { v[f.key] = ta.value; ctx.update(); });
+        if (i === 0) ctx.focusTarget = ta;
+        box.appendChild(el('label', { class: 'field-label', for: id, text: f.label + ' *' }));
+        box.appendChild(ta);
+      });
+      return box;
+    },
+    text: function (it, d) {
+      var v = d[it.key] || {};
+      return it.fields.map(function (f) { return f.label + ' ' + trim(v[f.key]); }).join('\n');
     }
   };
 
@@ -571,8 +638,10 @@
       if (it.type === 'freq') {
         lines.push(it.num + '. ' + it.label);
         lines.push('   ' + itemText(form, it));
+      } else if (it.type === 'info') {
+        lines.push((it.no !== undefined ? it.no : i + 1) + '. ' + it.label);
       } else {
-        lines.push((form.group ? '' : (i + 1) + '. ') + it.label + ':');
+        lines.push((form.group ? '' : (it.no !== undefined ? it.no : i + 1) + '. ') + it.label + (/[?:]$/.test(it.label) ? '' : ':'));
         lines.push(indent(itemText(form, it)));
       }
       lines.push('');
@@ -895,9 +964,10 @@
         card.appendChild(el('p', { class: 'instruction', text: form.instruction }));
         card.appendChild(el('h2', { class: 'step-title', tabindex: '-1', text: it.type === 'freq' ? 'שאלה ' + it.num + ' מתוך ' + form.scoredCount : 'שאלה מסכמת' }));
       } else {
-        card.appendChild(el('h2', { class: 'step-title', tabindex: '-1', text: it.label }));
+        if (it.section) card.appendChild(el('p', { class: 'instruction', text: it.section }));
+        card.appendChild(el('h2', { class: 'step-title', tabindex: '-1', text: (it.no && it.section ? it.no + '. ' : '') + it.label }));
       }
-      card.appendChild(el('p', { class: 'step-prompt', text: it.prompt }));
+      if (it.prompt) card.appendChild(el('p', { class: 'step-prompt', text: it.prompt }));
       if (it.hint) card.appendChild(el('p', { class: 'hint', text: it.hint }));
       card.appendChild(TYPES[it.type].render(it, st.data, ctx));
       isComplete = function () { return itemComplete(form, step - 1); };
@@ -977,7 +1047,8 @@
     }
     list.appendChild(row('שם מלא', fullName(), 0));
     form.items.forEach(function (it, i) {
-      var label = it.type === 'freq' ? it.num + '. ' + it.label : it.label;
+      if (it.type === 'info') return;
+      var label = it.type === 'freq' ? it.num + '. ' + it.label : (it.section ? it.no + '. ' : '') + it.label;
       list.appendChild(row(label, itemText(form, it), i + 1));
     });
     card.appendChild(list);

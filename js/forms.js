@@ -1,4 +1,4 @@
-/* הגדרות שבעת הטפסים. כל פריט = מסך אחד. */
+/* הגדרות הטפסים. כל פריט = מסך אחד. */
 'use strict';
 
 window.LICBT = window.LICBT || {};
@@ -91,6 +91,27 @@ window.LICBT = window.LICBT || {};
       ]
     },
 
+    worry: {
+      id: 'worry',
+      file: 'worry.html',
+      art: 'worry-form',
+      title: 'טופס דאגה רציונלית',
+      items: [
+        { no: 1, key: 'trigger', type: 'text', label: 'גירוי לדאגה – מה מדאיג אותי?' },
+        { no: 2, key: 'cognitive', type: 'text', label: 'התייחסות קוגניטיבית: מחשבות אוטומטיות, דמיונות' },
+        { no: 3, key: 'belief', type: 'rating', min: 1, max: 10, label: 'עד כמה אני מאמין/ה במחשבות אלו?', sliderLabel: 'מידת האמונה (1-10)' },
+        { no: 4, key: 'distortions', type: 'distPick', label: 'עיוותי חשיבה שמצאתי במחשבות המדאיגות', hint: 'אפשר לבחור כמה עיוותים. יש לבחור לפחות אחד.' },
+        { no: 5, key: 'challengeIntro', type: 'info', label: 'אתגור מחשבות/דאגות: מציאת מחשבות חלופיות',
+          prompt: 'בארבעת המסכים הבאים נבחן את הדאגה מכמה כיוונים: האם יש תוצאות אחרות, מה התרחיש הגרוע ביותר, מה הטוב ביותר, ומה הכי סביר. המטרה היא למצוא מחשבות חלופיות, מאוזנות ומבוססות יותר.' },
+        { no: 'א', section: 'אתגור מחשבות/דאגות: מציאת מחשבות חלופיות', key: 'otherOutcome', type: 'text', label: 'האם קיימת אפשרות לתוצאה אחרת?' },
+        { no: 'ב', section: 'אתגור מחשבות/דאגות: מציאת מחשבות חלופיות', key: 'worst', type: 'text', label: 'מה הכי גרוע שיקרה?' },
+        { no: 'ג', section: 'אתגור מחשבות/דאגות: מציאת מחשבות חלופיות', key: 'best', type: 'text', label: 'מה הכי טוב שיכול לקרות?' },
+        { no: 'ד', section: 'אתגור מחשבות/דאגות: מציאת מחשבות חלופיות', key: 'likely', type: 'text', label: 'מה הסיכוי הסביר ביותר שיקרה?' },
+        { no: 6, key: 'rational', type: 'fields', label: 'תגובה רציונלית (החלפת מחשבות)',
+          fields: [{ key: 'evenIf', label: 'אפילו שאני חושש/ת ש...' }, { key: 'likelyIs', label: 'סביר שמה שיקרה הוא...' }] }
+      ]
+    },
+
     phq9: {
       id: 'phq9',
       file: 'questionnaires.html#phq9',
@@ -156,5 +177,5 @@ window.LICBT = window.LICBT || {};
   };
 
   /* סדר האריחים בדף הראשי */
-  LICBT.MENU = ['mood1', 'mood2', 'mood3', 'anger1', 'anger2', 'phq9', 'gad7'];
+  LICBT.MENU = ['mood1', 'mood2', 'mood3', 'anger1', 'anger2', 'worry', 'phq9', 'gad7'];
 })();
